@@ -52,3 +52,5 @@ package/
 .workbuddy
 
 .build/
+
+dist-test/
