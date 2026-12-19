@@ -31,13 +31,8 @@ declare global {
 }
 
 export function getDefaultHue(): number {
-	const fallback = "250";
-	// 检查是否在浏览器环境中
-	if (typeof document === "undefined") {
-		return Number.parseInt(fallback, 10);
-	}
-	const configCarrier = document.getElementById("config-carrier");
-	return Number.parseInt(configCarrier?.dataset.hue || fallback, 10);
+	const configured = Number(siteConfig.themeColor.hue);
+	return Number.isFinite(configured) ? configured : 160;
 }
 
 export function getDefaultTheme(): LIGHT_DARK_MODE {
@@ -169,7 +164,7 @@ export function setTheme(theme: LIGHT_DARK_MODE): void {
 	applyThemeToDocument(theme);
 
 	// 保存到localStorage
-	localStorage.setItem("theme", theme);
+	localStorage.setItem("colophon.theme", theme);
 
 	// 如果切换到 system 模式，需要监听系统主题变化
 	if (theme === SYSTEM_MODE) {
@@ -259,7 +254,7 @@ export function getStoredTheme(): LIGHT_DARK_MODE {
 		return getDefaultTheme();
 	}
 	return (
-		(localStorage.getItem("theme") as LIGHT_DARK_MODE) || getDefaultTheme()
+		((localStorage.getItem("colophon.theme") ?? localStorage.getItem("theme")) as LIGHT_DARK_MODE) || getDefaultTheme()
 	);
 }
 

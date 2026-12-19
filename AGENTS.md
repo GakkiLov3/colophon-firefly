@@ -5,8 +5,8 @@
 
 ## 站点信息
 
-- 仓库：`GakkiLov3/colophon-demo`
-- 公开地址：https://gakkilov3.github.io/colophon-demo/
+- 仓库：`GakkiLov3/colophon-firefly`
+- 公开地址：https://gakkilov3.github.io/colophon-firefly/
 - 当前主题：firefly / Firefly
 - 主题契约：仓库根 `.site.json`（只读；不要在这里修改主题文件或工作流）
 
